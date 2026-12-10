@@ -23,7 +23,7 @@ CALL = (
 def main():
     text = CALL.strip()
     assert 1 <= len(text) <= 160, f"call is {len(text)} chars, must be 1-160"
-    assert "\n" not in text, "call must be a single line"
+    assert "\n" not in text and "\r" not in text, "call must be a single line"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
